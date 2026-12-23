@@ -1,0 +1,86 @@
+name: Sync From Hermes Phone Agent
+
+on:
+  # Same contract as phone-mcp-server. hermes-phone-agent does not send this
+  # event here yet, so the nightly schedule is what picks up changes.
+  repository_dispatch:
+    types: [hermes-phone-sync]
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: "hermes-phone-agent branch, tag, or commit"
+        required: false
+        default: "main"
+        type: string
+  schedule:
+    - cron: "37 3 * * *"
+
+concurrency:
+  group: sync-from-hermes
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Nothing from hermes-phone-agent is executed here, only copied, so this
+    # job can hold the write permissions the pull request needs.
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          path: plugin
+
+      # Checked out beside the plugin so it can never end up in the commit.
+      - name: Check out Hermes Phone Agent
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: Ctrl-Creeper/hermes-phone-agent
+          ref: ${{ github.event.client_payload.source_ref || inputs.source_ref || 'main' }}
+          path: hermes
+          persist-credentials: false
+
+      - name: Synchronize the shared core
+        run: python3 plugin/scripts/sync_from_hermes.py --source hermes
+
+      - name: Check the synchronized tree
+        run: python3 plugin/scripts/sync_from_hermes.py --source hermes --check
+
+      # The helper APK is pinned by name in the sync script, the plugin and its
+      # tests. Stop loudly instead of shipping new code with an old helper.
+      - name: Check the pinned helper APK
+        run: |
+          pinned="$(jq -er '.helper | "\(.version) \(.sha256)"' plugin/UPSTREAM.json)"
+          current="$(jq -er '.helper | "\(.version) \(.sha256)"' hermes/sync/phone-control-manifest.json)"
+          if [[ "$pinned" != "$current" ]]; then
+            echo "::error::hermes-phone-agent now ships helper ${current%% *}, but this plugin pins ${pinned%% *}. Update the APK name and version in scripts/sync_from_hermes.py, __init__.py and tests/test_smoke.py, then sync by hand once."
+            exit 1
+          fi
+
+      # GitHub holds pull_request workflows on a pull request opened with
+      # GITHUB_TOKEN until someone with write access approves them, so Verify
+      # starts from "Approve workflows to run" in the merge box.
+      - name: Create synchronization pull request
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          path: plugin
+          branch: automation/sync-hermes-phone-agent
+          base: main
+          delete-branch: true
+          title: "chore: sync from hermes-phone-agent"
+          commit-message: "chore: sync from hermes-phone-agent"
+          body: |
+            Automated one-way sync from `Ctrl-Creeper/hermes-phone-agent`.
+
+            This updates only the files that `scripts/sync_from_hermes.py`
+            manages: `upstream/phone_core/`, the helper APK, the licence files
+            and `UPSTREAM.json`, which records the exact upstream commit.
+
+            **Before merging:** select **Approve workflows to run** below and
+            wait for **Verify N.E.K.O Plugin** to pass. GitHub does not start
+            it by itself on a pull request opened by a workflow.
