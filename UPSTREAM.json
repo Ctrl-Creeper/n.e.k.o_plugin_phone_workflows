@@ -1,10 +1,10 @@
 {
-  "commit": "78ecef1184f5a31aa6ea17235da9aff725ec1a91",
+  "commit": "1fbfbd3302caf71207486c041fb46904b071bb7e",
   "files": {
     "LICENSE": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
     "THIRD_PARTY_LICENSES/hermes-phone-agent-AGPL-3.0.txt": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
     "assets/android/hermes-phone-agent-v0.2.4.apk": "6223522d3e060784ae57184cc2ef6eead4c452cad3b32f251390f177bdbca68f",
-    "upstream/phone_core/adb_backend.py": "24b337e7d287b653547764d1f29e6d9372cb24e4673206920c2867cb90d5e63d",
+    "upstream/phone_core/adb_backend.py": "f7d56da8e9edca619008c17acdc66f39e9375ab2d9efadb4c69eeda1a2ae22aa",
     "upstream/phone_core/appium_backend.py": "ad6fb6ce652d208bb8695f37e3eff5ad82e40e2eb9df468c018effc3648fae1e",
     "upstream/phone_core/appium_manager.py": "d8dbd5dc5e37f93773299c646191fe907101a2a507d3912dd93b85a73446d9ad",
     "upstream/phone_core/backend.py": "07ca901b2921efe85da3ec6aeb633d95a4f60c53c5a77267d51eaf9a8a25bf73",
@@ -12,7 +12,7 @@
     "upstream/phone_core/native/phone_ocr.swift": "430177c1b2d4ee03802ece663b21af2cd7f7b2a6931f5d76b8e3f8df8fd408bc",
     "upstream/phone_core/policy.py": "ae386bd451f5a49cd751cf019e5e778516aa57037fdaa85f335b6d3eab26d5df",
     "upstream/phone_core/sanitize.py": "fd373b8cd4006d1175c4d8dc8b88307d54f4cd72577e3071988e56af75d4730d",
-    "upstream/phone_core/wechat.py": "91fc585c33bcb2635accb312dccb5a6c345e72519c006a4a55259471a00278de",
+    "upstream/phone_core/wechat.py": "e7ab441f756c5b9eff42d81a5ffb796677826675b2d72443a4d877082281700e",
     "upstream/phone_core/wechat_context.py": "03207df9516830af09545b074396356cc9ccb37ef3798f120d3777e467860b70"
   },
   "helper": {
