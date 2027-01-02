@@ -1,5 +1,5 @@
 {
-  "commit": "1fbfbd3302caf71207486c041fb46904b071bb7e",
+  "commit": "316bc5e2549d45f2e5cbe1d9394e141a5e14ac2f",
   "files": {
     "LICENSE": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
     "THIRD_PARTY_LICENSES/hermes-phone-agent-AGPL-3.0.txt": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
@@ -12,7 +12,7 @@
     "upstream/phone_core/native/phone_ocr.swift": "430177c1b2d4ee03802ece663b21af2cd7f7b2a6931f5d76b8e3f8df8fd408bc",
     "upstream/phone_core/policy.py": "ae386bd451f5a49cd751cf019e5e778516aa57037fdaa85f335b6d3eab26d5df",
     "upstream/phone_core/sanitize.py": "fd373b8cd4006d1175c4d8dc8b88307d54f4cd72577e3071988e56af75d4730d",
-    "upstream/phone_core/wechat.py": "e7ab441f756c5b9eff42d81a5ffb796677826675b2d72443a4d877082281700e",
+    "upstream/phone_core/wechat.py": "59db37607658364d3c392a142eda9d43b34e74fe71cadcf739f56b31bc6f8654",
     "upstream/phone_core/wechat_context.py": "03207df9516830af09545b074396356cc9ccb37ef3798f120d3777e467860b70"
   },
   "helper": {
